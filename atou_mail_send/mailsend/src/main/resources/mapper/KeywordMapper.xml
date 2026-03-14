@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mailsend.mapper.KeywordMapper">
+
+    <resultMap id="BaseResultMap" type="com.example.mailsend.entity.Keyword">
+        <id column="id" property="id"/>
+        <result column="keyword_name" property="keywordName"/>
+        <result column="placeholder" property="placeholder"/>
+        <result column="description" property="description"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO keyword (keyword_name, placeholder, description, create_time, update_time)
+        VALUES (#{keywordName}, #{placeholder}, #{description}, datetime('now', 'localtime'), datetime('now', 'localtime'))
+    </insert>
+
+    <update id="update">
+        UPDATE keyword
+        <set>
+            <if test="keywordName != null">keyword_name = #{keywordName},</if>
+            <if test="placeholder != null">placeholder = #{placeholder},</if>
+            <if test="description != null">description = #{description},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM keyword WHERE id = #{id}
+    </delete>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT * FROM keyword WHERE id = #{id}
+    </select>
+
+    <select id="selectByName" resultMap="BaseResultMap">
+        SELECT * FROM keyword WHERE keyword_name = #{keywordName}
+    </select>
+
+    <select id="selectByPlaceholder" resultMap="BaseResultMap">
+        SELECT * FROM keyword WHERE placeholder = #{placeholder}
+    </select>
+
+    <select id="selectList" resultMap="BaseResultMap">
+        SELECT * FROM keyword
+        <where>
+            <if test="keywordName != null and keywordName != ''">
+                AND keyword_name LIKE '%' || #{keywordName} || '%'
+            </if>
+        </where>
+        ORDER BY create_time DESC
+    </select>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT * FROM keyword ORDER BY create_time DESC
+    </select>
+
+    <select id="count" resultType="java.lang.Long">
+        SELECT COUNT(*) FROM keyword
+        <where>
+            <if test="keywordName != null and keywordName != ''">
+                AND keyword_name LIKE '%' || #{keywordName} || '%'
+            </if>
+        </where>
+    </select>
+</mapper>

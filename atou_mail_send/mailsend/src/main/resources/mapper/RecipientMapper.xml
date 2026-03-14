@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mailsend.mapper.RecipientMapper">
+
+    <resultMap id="BaseResultMap" type="com.example.mailsend.entity.Recipient">
+        <id column="id" property="id"/>
+        <result column="email" property="email"/>
+        <result column="name" property="name"/>
+        <result column="product_category" property="productCategory"/>
+        <result column="fans_count" property="fansCount"/>
+        <result column="extra_data" property="extraData"/>
+        <result column="is_sent" property="isSent"/>
+        <result column="sender_account_id" property="senderAccountId"/>
+        <result column="send_time" property="sendTime"/>
+        <result column="is_duplicate" property="isDuplicate"/>
+        <result column="import_time" property="importTime"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="sender_email" property="senderEmail"/>
+    </resultMap>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO recipient (email, name, product_category, fans_count, extra_data, is_sent, is_duplicate, import_time, create_time, update_time)
+        VALUES (#{email}, #{name}, #{productCategory}, #{fansCount}, #{extraData}, #{isSent}, #{isDuplicate}, 
+                datetime('now', 'localtime'), datetime('now', 'localtime'), datetime('now', 'localtime'))
+    </insert>
+
+    <insert id="batchInsert">
+        INSERT INTO recipient (email, name, product_category, fans_count, extra_data, is_sent, is_duplicate, import_time, create_time, update_time)
+        VALUES
+        <foreach collection="list" item="item" separator=",">
+            (#{item.email}, #{item.name}, #{item.productCategory}, #{item.fansCount}, #{item.extraData}, #{item.isSent}, #{item.isDuplicate}, 
+             datetime('now', 'localtime'), datetime('now', 'localtime'), datetime('now', 'localtime'))
+        </foreach>
+    </insert>
+
+    <update id="update">
+        UPDATE recipient
+        <set>
+            <if test="email != null">email = #{email},</if>
+            <if test="name != null">name = #{name},</if>
+            <if test="productCategory != null">product_category = #{productCategory},</if>
+            <if test="fansCount != null">fans_count = #{fansCount},</if>
+            <if test="extraData != null">extra_data = #{extraData},</if>
+            <if test="isSent != null">is_sent = #{isSent},</if>
+            <if test="senderAccountId != null">sender_account_id = #{senderAccountId},</if>
+            <if test="sendTime != null">send_time = #{sendTime},</if>
+            <if test="isDuplicate != null">is_duplicate = #{isDuplicate},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <update id="updateSendStatus">
+        UPDATE recipient 
+        SET is_sent = #{isSent}, sender_account_id = #{senderAccountId}, send_time = datetime('now', 'localtime')
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM recipient WHERE id = #{id}
+    </delete>
+
+    <delete id="deleteByIds">
+        DELETE FROM recipient WHERE id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT r.*, s.email as sender_email
+        FROM recipient r
+        LEFT JOIN sender_account s ON r.sender_account_id = s.id
+        WHERE r.id = #{id}
+    </select>
+
+    <select id="selectByEmail" resultMap="BaseResultMap">
+        SELECT * FROM recipient WHERE email = #{email} LIMIT 1
+    </select>
+
+    <select id="selectList" resultMap="BaseResultMap">
+        SELECT r.*, s.email as sender_email
+        FROM recipient r
+        LEFT JOIN sender_account s ON r.sender_account_id = s.id
+        <where>
+            <if test="email != null and email != ''">
+                AND r.email LIKE '%' || #{email} || '%'
+            </if>
+            <if test="isSent != null">
+                AND r.is_sent = #{isSent}
+            </if>
+        </where>
+        ORDER BY r.import_time DESC
+        LIMIT #{limit} OFFSET #{offset}
+    </select>
+
+    <select id="selectByIds" resultMap="BaseResultMap">
+        SELECT r.*, s.email as sender_email
+        FROM recipient r
+        LEFT JOIN sender_account s ON r.sender_account_id = s.id
+        WHERE r.id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </select>
+
+    <select id="selectUnsent" resultMap="BaseResultMap">
+        SELECT * FROM recipient WHERE is_sent = 0 ORDER BY import_time DESC
+    </select>
+
+    <select id="count" resultType="java.lang.Long">
+        SELECT COUNT(*) FROM recipient
+        <where>
+            <if test="email != null and email != ''">
+                AND email LIKE '%' || #{email} || '%'
+            </if>
+            <if test="isSent != null">
+                AND is_sent = #{isSent}
+            </if>
+        </where>
+    </select>
+</mapper>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mailsend.mapper.MailTemplateMapper">
+
+    <resultMap id="BaseResultMap" type="com.example.mailsend.entity.MailTemplate">
+        <id column="id" property="id"/>
+        <result column="template_name" property="templateName"/>
+        <result column="subject" property="subject"/>
+        <result column="content" property="content"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO mail_template (template_name, subject, content, status, create_time, update_time)
+        VALUES (#{templateName}, #{subject}, #{content}, #{status}, datetime('now', 'localtime'), datetime('now', 'localtime'))
+    </insert>
+
+    <update id="update">
+        UPDATE mail_template
+        <set>
+            <if test="templateName != null">template_name = #{templateName},</if>
+            <if test="subject != null">subject = #{subject},</if>
+            <if test="content != null">content = #{content},</if>
+            <if test="status != null">status = #{status},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM mail_template WHERE id = #{id}
+    </delete>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT * FROM mail_template WHERE id = #{id}
+    </select>
+
+    <select id="selectList" resultMap="BaseResultMap">
+        SELECT * FROM mail_template
+        <where>
+            <if test="templateName != null and templateName != ''">
+                AND template_name LIKE '%' || #{templateName} || '%'
+            </if>
+            <if test="status != null">
+                AND status = #{status}
+            </if>
+        </where>
+        ORDER BY create_time DESC
+    </select>
+
+    <select id="selectEnabled" resultMap="BaseResultMap">
+        SELECT * FROM mail_template WHERE status = 1 ORDER BY create_time DESC
+    </select>
+
+    <select id="count" resultType="java.lang.Long">
+        SELECT COUNT(*) FROM mail_template
+        <where>
+            <if test="templateName != null and templateName != ''">
+                AND template_name LIKE '%' || #{templateName} || '%'
+            </if>
+            <if test="status != null">
+                AND status = #{status}
+            </if>
+        </where>
+    </select>
+</mapper>

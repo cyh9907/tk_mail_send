@@ -1,0 +1,365 @@
+/* ============================================================
+   TK达人邮箱捕获助手 - 样式表
+   ============================================================ */
+
+/* ---------- 捕获按钮 ---------- */
+.tk-capture-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border: none;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #fe2c55, #ff6a88);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 6px rgba(254, 44, 85, 0.3);
+  white-space: nowrap;
+  line-height: 1.5;
+}
+.tk-capture-btn:hover {
+  background: linear-gradient(135deg, #e0264c, #ff5577);
+  box-shadow: 0 4px 12px rgba(254, 44, 85, 0.45);
+  transform: translateY(-1px);
+}
+.tk-capture-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 4px rgba(254, 44, 85, 0.3);
+}
+.tk-capture-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+.tk-capture-btn .tk-btn-icon {
+  font-size: 14px;
+}
+
+/* ---------- 批量捕获工具栏 ---------- */
+.tk-capture-toolbar {
+  position: fixed;
+  top: 10px;
+  right: 20px;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  background: rgba(30, 30, 30, 0.92);
+  backdrop-filter: blur(12px);
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.tk-capture-toolbar .tk-toolbar-title {
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+.tk-toolbar-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.tk-toolbar-btn.primary {
+  background: linear-gradient(135deg, #fe2c55, #ff6a88);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(254, 44, 85, 0.35);
+}
+.tk-toolbar-btn.primary:hover {
+  box-shadow: 0 4px 16px rgba(254, 44, 85, 0.5);
+  transform: translateY(-1px);
+}
+.tk-toolbar-btn.secondary {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+.tk-toolbar-btn.secondary:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+.tk-toolbar-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ---------- 左下角悬浮信息窗口 ---------- */
+.tk-float-panel {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 99999;
+  width: 380px;
+  max-height: 480px;
+  background: rgba(22, 22, 26, 0.96);
+  backdrop-filter: blur(16px);
+  border-radius: 16px;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  transition: all 0.3s ease;
+  animation: tk-slide-up 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes tk-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.tk-float-panel.minimized {
+  max-height: 48px;
+  width: 260px;
+}
+.tk-float-panel.minimized .tk-panel-body,
+.tk-float-panel.minimized .tk-panel-footer {
+  display: none;
+}
+
+/* 面板头部 */
+.tk-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, rgba(254, 44, 85, 0.15), rgba(255, 106, 136, 0.08));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+  user-select: none;
+}
+.tk-panel-header:hover {
+  background: linear-gradient(135deg, rgba(254, 44, 85, 0.22), rgba(255, 106, 136, 0.12));
+}
+.tk-panel-header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tk-panel-header .tk-panel-icon {
+  font-size: 18px;
+}
+.tk-panel-header .tk-panel-title {
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+.tk-panel-header .tk-panel-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  background: linear-gradient(135deg, #fe2c55, #ff6a88);
+  border-radius: 11px;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+.tk-panel-header .tk-minimize-btn {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 16px;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+.tk-panel-header .tk-minimize-btn:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* 面板内容 */
+.tk-panel-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 0;
+  max-height: 340px;
+}
+.tk-panel-body::-webkit-scrollbar {
+  width: 4px;
+}
+.tk-panel-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+.tk-panel-body::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 2px;
+}
+
+/* 空状态 */
+.tk-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+  color: rgba(255, 255, 255, 0.35);
+  text-align: center;
+}
+.tk-empty-state .tk-empty-icon {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+.tk-empty-state .tk-empty-text {
+  font-size: 13px;
+}
+
+/* 达人列表项 */
+.tk-creator-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  transition: background 0.15s;
+}
+.tk-creator-item:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+.tk-creator-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+.tk-creator-item .tk-creator-name {
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tk-creator-item .tk-creator-email {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tk-creator-item .tk-creator-status {
+  flex-shrink: 0;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 500;
+}
+.tk-creator-item .tk-creator-status.success {
+  background: rgba(34, 197, 94, 0.15);
+  color: #22c55e;
+}
+.tk-creator-item .tk-creator-status.no-email {
+  background: rgba(251, 191, 36, 0.15);
+  color: #fbbf24;
+}
+.tk-creator-item .tk-creator-status.error {
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+}
+.tk-creator-item .tk-creator-status.loading {
+  background: rgba(96, 165, 250, 0.15);
+  color: #60a5fa;
+}
+
+/* 面板底部 */
+.tk-panel-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  gap: 8px;
+}
+.tk-export-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 18px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 8px rgba(34, 197, 94, 0.3);
+}
+.tk-export-btn:hover {
+  box-shadow: 0 4px 16px rgba(34, 197, 94, 0.45);
+  transform: translateY(-1px);
+}
+.tk-export-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+.tk-clear-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.tk-clear-btn:hover {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.3);
+  color: #ef4444;
+}
+
+/* ---------- 捕获进度指示器 ---------- */
+.tk-capture-loading {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: tk-spin 0.8s linear infinite;
+}
+
+@keyframes tk-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- 已捕获标记 ---------- */
+.tk-captured-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: rgba(34, 197, 94, 0.12);
+  color: #22c55e;
+  font-size: 11px;
+  font-weight: 500;
+}

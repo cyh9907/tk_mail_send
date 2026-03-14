@@ -1,0 +1,40 @@
+{
+    "manifest_version": 3,
+    "name": "TK达人邮箱捕获助手",
+    "version": "1.0.0",
+    "description": "从TikTok Shop达人管理页面批量捕获达人用户名和邮箱，并提交到服务器",
+    "permissions": [
+        "activeTab",
+        "scripting",
+        "tabs",
+        "storage"
+    ],
+    "host_permissions": [
+        "*://affiliate.tiktokshopglobalselling.com/*",
+        "http://localhost:8080/*",
+        "http://80.251.214.62:8080/*"
+    ],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "*://affiliate.tiktokshopglobalselling.com/connection/creator*"
+            ],
+            "js": [
+                "content.js"
+            ],
+            "css": [
+                "styles.css"
+            ],
+            "run_at": "document_idle"
+        }
+    ],
+    "icons": {
+        "16": "icons/icon16.png",
+        "48": "icons/icon48.png",
+        "128": "icons/icon128.png"
+    },
+    "web_accessible_resources": []
+}
